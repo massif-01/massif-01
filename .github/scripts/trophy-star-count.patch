@@ -1,0 +1,27 @@
+diff --git a/internal/fetchers/github.go b/internal/fetchers/github.go
+index 0392d6a..5e4d9c3 100644
+--- a/internal/fetchers/github.go
++++ b/internal/fetchers/github.go
+@@ -81,3 +81 @@ query userInfo($username: String!) {
+-        stargazers {
+-          totalCount
+-        }
++        stargazerCount
+diff --git a/internal/fetchers/types.go b/internal/fetchers/types.go
+index bc1e620..bbb0214 100644
+--- a/internal/fetchers/types.go
++++ b/internal/fetchers/types.go
+@@ -10,5 +9,0 @@ type Language struct {
+-// Stargazers represents stargazer count
+-type Stargazers struct {
+-	TotalCount int `json:"totalCount"`
+-}
+-
+@@ -20,2 +15,2 @@ type Repository struct {
+-	Stargazers Stargazers `json:"stargazers"`
+-	CreatedAt  string     `json:"createdAt"`
++	StargazerCount int    `json:"stargazerCount"`
++	CreatedAt      string `json:"createdAt"`
+@@ -97 +92 @@ func NewUserInfo(
+-		totalStargazers += node.Stargazers.TotalCount
++		totalStargazers += node.StargazerCount

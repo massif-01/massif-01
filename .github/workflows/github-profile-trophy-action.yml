@@ -14,22 +14,31 @@ jobs:
     
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0  # 获取完整历史
 
       - name: Create assets directory
         run: mkdir -p .github/assets
 
-      - name: Download pinned trophy generator
-        env:
-          TROPHY_BINARY: ${{ runner.temp }}/github-profile-trophy
+      - name: Check out trophy generator
+        uses: actions/checkout@v6
+        with:
+          repository: soulteary/github-profile-trophy
+          ref: 15120f87fd85013b71ceb863e38887d23b9dfde5 # v1.0.0
+          path: trophy-source
+          persist-credentials: false
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: trophy-source/go.mod
+          cache-dependency-path: trophy-source/go.sum
+
+      - name: Build generator with direct Star counts
+        working-directory: trophy-source
         run: |
-          curl --fail --location --silent --show-error \
-            https://github.com/soulteary/github-profile-trophy/releases/download/v1.0.0/github-profile-trophy-linux-amd64 \
-            --output "$TROPHY_BINARY"
-          echo "0abd1d942a7bec09301c0c1325d3f2d9ea06b70d950b96c4756095808304da4b  $TROPHY_BINARY" | sha256sum --check
-          chmod +x "$TROPHY_BINARY"
+          git apply --unidiff-zero ../.github/scripts/trophy-star-count.patch
+          CGO_ENABLED=0 go build -mod=readonly -o "$RUNNER_TEMP/github-profile-trophy" ./cmd/server
 
       - name: Verify metrics token
         env:
@@ -50,14 +59,14 @@ jobs:
                     languages(first: 3, orderBy: { field: SIZE, direction: DESC }) {
                       nodes { name }
                     }
-                    stargazers { totalCount }
+                    stargazerCount
                     createdAt
                   }
                 }
               }
             }' \
             -F login="${{ github.repository_owner }}" \
-            --jq '"viewer=\(.data.viewer.login) repositories=\(.data.user.repositories.totalCount) stars=\([.data.user.repositories.nodes[].stargazers.totalCount] | add) languages=\([.data.user.repositories.nodes[].languages.nodes[].name] | unique | length) remaining=\(.data.rateLimit.remaining) resetAt=\(.data.rateLimit.resetAt)"'
+            --jq '"viewer=\(.data.viewer.login) repositories=\(.data.user.repositories.totalCount) stars=\([.data.user.repositories.nodes[].stargazerCount] | add) languages=\([.data.user.repositories.nodes[].languages.nodes[].name] | unique | length) remaining=\(.data.rateLimit.remaining) resetAt=\(.data.rateLimit.resetAt)"'
 
       - name: Generate trophy card
         env:
