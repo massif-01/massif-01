@@ -4,7 +4,7 @@
 
 <p></p>
 
-<img src=".github/assets/trophy.svg?v=47fbad857070" alt="Trophy">
+<img src=".github/assets/trophy.svg?v=a0dc871a4cdc" alt="Trophy">
 
 <p></p>
 
