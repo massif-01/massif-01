@@ -5,7 +5,7 @@
   Founding member of vLLM SIG Local AI
 </p>
 
-<p align="center"><em>I make AI run on things it probably shouldn't.</em></p>
+<p align="center"><em>Somewhere between hardware and intelligence.</em></p>
 
 <p align="center">
   <a href="https://rminte.com/"><img src="./assets/rminte.svg" alt="RMinte"></a>
