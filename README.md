@@ -1,7 +1,7 @@
 <h1 align="center">Hi, I’m Alfred.</h1>
 
 <p align="center">
-  <strong>CEO at <a href="https://rminte.com/">RMinte</a> · AI Systems Engineer · Open Source Contributor</strong><br>
+  <strong>Co-funder at <a href="https://rminte.com/">RMinte</a> · AI Systems Engineer · Open Source Contributor</strong><br>
   Founding member of vLLM SIG Local AI
 </p>
 
